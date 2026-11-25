@@ -1,0 +1,4 @@
+[
+  {"id":"seed-1","userId":"U1","category":"Student","feedback":"Anonymous matching makes reaching out feel much less awkward.","issue":"The first interest action was not obvious.","improvement":"Added one clear interest button and reassuring microcopy."},
+  {"id":"seed-2","userId":"U2","category":"Faculty-Staff","feedback":"The score needs to be explainable during assessment.","issue":"Weights were hidden from reviewers.","improvement":"Added an About the score modal with the complete formula."}
+]
