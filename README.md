@@ -4,7 +4,26 @@ TeamUp is a clickable, front-end-only prototype for compatibility-based engineer
 
 ## Run locally
 
-Requirements: Node.js 20+ and npm.
+### Requirements
+
+- Node.js 20 or newer
+- npm (included with Node.js)
+
+### Libraries
+
+The project dependencies are declared and locked in `package.json` and `package-lock.json`.
+
+- **React** and **React DOM** — user interface
+- **React Router** — client-side routing
+- **Recharts** — charts and data visualization
+- **Lucide React** — icons
+- **Vite** and **@vitejs/plugin-react** — development server and production bundling
+- **TypeScript** — static typing
+- **Tailwind CSS**, **PostCSS** and **Autoprefixer** — styling
+- **Vitest** — unit tests
+- **@types/react** and **@types/react-dom** — React type definitions
+
+Install the dependencies and start the development server:
 
 ```bash
 npm install
