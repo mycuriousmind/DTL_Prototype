@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { AppProvider } from './context/AppContext'
+import { AuthProvider } from './context/AuthContext'
+import { Auth } from './pages/Auth'
 import { Interests } from './pages/Interests'
 import { Landing } from './pages/Landing'
 import { Matches } from './pages/Matches'
@@ -10,4 +12,4 @@ import { ProfileBuilder } from './pages/ProfileBuilder'
 import { TeamBuilder } from './pages/TeamBuilder'
 import { Validation } from './pages/Validation'
 
-export default function App(){return <BrowserRouter><AppProvider><Routes><Route element={<Layout/>}><Route path="/" element={<Landing/>}/><Route path="/profile" element={<ProfileBuilder/>}/><Route path="/matches" element={<Matches/>}/><Route path="/interests" element={<Interests/>}/><Route path="/team" element={<TeamBuilder/>}/><Route path="/review" element={<PeerReview/>}/><Route path="/validation" element={<Validation/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></AppProvider></BrowserRouter>}
+export default function App(){return <BrowserRouter><AuthProvider><AppProvider><Routes><Route element={<Layout/>}><Route path="/" element={<Landing/>}/><Route path="/auth" element={<Auth/>}/><Route path="/profile" element={<ProfileBuilder/>}/><Route path="/matches" element={<Matches/>}/><Route path="/interests" element={<Interests/>}/><Route path="/team" element={<TeamBuilder/>}/><Route path="/review" element={<PeerReview/>}/><Route path="/validation" element={<Validation/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></AppProvider></AuthProvider></BrowserRouter>}

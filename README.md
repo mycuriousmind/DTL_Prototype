@@ -1,6 +1,6 @@
 # TeamUp — Design Thinking Lab MVP
 
-TeamUp is a clickable, front-end-only prototype for compatibility-based engineering project team formation. It uses anonymous discovery, mutual reveal, team-risk checks, a generated charter and a peer-review loop.
+TeamUp is a prototype for compatibility-based engineering project team formation. Supabase can manage accounts and persist each signed-in user's profile; matching, team formation and peer review remain prototype features.
 
 ## Run locally
 
@@ -38,6 +38,21 @@ npm run build
 npm run preview
 ```
 
+### Supabase account and profile setup
+
+1. Create a Supabase project and enable email/password sign-in in **Authentication → Providers**.
+2. Run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor. It creates the profile table and owner-only Row Level Security policies.
+3. Add the project URL and publishable key to a root `.env.local` file:
+
+   ```env
+   VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+   ```
+
+4. Configure the local and deployed site URLs in **Authentication → URL Configuration**, then restart the Vite server.
+
+The demo still runs without Supabase credentials; account creation and cloud profile storage require them. Never put a Supabase service-role key in the browser app.
+
 ## Deploy
 
 - **Vercel:** Import the repository, keep the Vite defaults (`npm run build`, output `dist`), and deploy. `vercel.json` provides SPA route fallback.
@@ -55,12 +70,13 @@ npm run preview
 - Editable validation log, CSV export and global quick-feedback capture
 - Guided six-step demo, responsive navigation, accessible labels and keyboard focus
 - Browser persistence and seed-data reset through `localStorage`
+- Supabase email/password registration and login, plus signed-in profile save/load
 
 ## Simulated
 
-- Authentication, timetable import, matching network activity, messages and faculty-only moderation
+- Timetable import, matching network activity, messages and faculty-only moderation
 - Mutual interest notifications and project completion
-- Reliability updates are local to this browser; private comments are not sent anywhere
+- Match, team, review and feedback data remain local to this browser; private comments are not sent anywhere
 - PDF output uses the browser's Print / Save as PDF feature
 
 ## Assumptions

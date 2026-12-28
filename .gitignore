@@ -1,2 +1,12 @@
-.vercel
-node_modules
+# Local environment files; keep the placeholder template shareable
+.env
+.env.*
+!.env.example
+
+# Generated output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Optional: Netlify CLI state
+.netlify/
