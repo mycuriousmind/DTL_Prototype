@@ -51,8 +51,9 @@ export function Auth() {
 
         {!configured && (
           <p role="alert" className="mt-5 rounded-2xl bg-coral/15 p-4 text-sm">
-            Supabase isn’t configured yet. Add `VITE_SUPABASE_URL` and
-            `VITE_SUPABASE_PUBLISHABLE_KEY` to `.env.local`, then restart the dev server.
+            Supabase isn’t configured yet. Locally, add `VITE_SUPABASE_URL` and
+            `VITE_SUPABASE_PUBLISHABLE_KEY` to `.env.local` and restart the dev server.
+            On Vercel, add both in Project Settings → Environment Variables and redeploy.
           </p>
         )}
         {sessionError && <p role="alert" className="mt-5 text-sm text-red-700">{sessionError}</p>}

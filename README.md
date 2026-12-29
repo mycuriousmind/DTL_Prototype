@@ -55,9 +55,11 @@ The demo still runs without Supabase credentials; account creation and cloud pro
 
 ## Deploy
 
-- **Vercel:** Import the repository, keep the Vite defaults (`npm run build`, output `dist`), and deploy. `vercel.json` provides SPA route fallback.
+- **Vercel:** Import the repository, keep the Vite defaults (`npm run build`, output `dist`), and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in **Project Settings → Environment Variables**. Enable them for every environment you deploy (Production, Preview, and/or Development), then redeploy; Vite embeds these values at build time. `vercel.json` provides SPA route fallback.
 - **Netlify:** Import the repository and deploy. `netlify.toml` supplies the build, publish directory, and SPA redirect.
 - **Static host:** Run `npm run build` and upload the generated `dist/` directory. Configure unknown routes to serve `index.html`.
+
+For any deployed domain, also add its URL to Supabase **Authentication → URL Configuration** (Site URL and the allowed redirect URLs). Confirm `supabase/schema.sql` has been run in that Supabase project. The browser app connects directly to Supabase; Vercel does not create or host the database.
 
 ## Implemented
 
